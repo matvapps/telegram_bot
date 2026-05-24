@@ -1,3 +1,4 @@
+const express = require("express");
 const { Telegraf, Markup } = require("telegraf");
 
 // Можна прописати токен прямо тут, але краще зберігати його в змінних оточення.
@@ -9,6 +10,7 @@ if (!token) {
 }
 
 const bot = new Telegraf(token);
+const app = express();
 
 bot.start((ctx) => {
   return ctx.reply(
@@ -26,12 +28,15 @@ bot.start((ctx) => {
 
 bot.help((ctx) => ctx.reply("Надішли /start щоб почати, або напиши будь-який текст."));
 
-bot.command("spin", (ctx) => {
-  ctx.reply("Крутимо колесо фортуни! 🎡");
-});
+// інтеграція з Express
+app.use(bot.webhookCallback("/bot"));
 
-bot.on("text", (ctx) => {
-  ctx.reply(`Ти написав: ${ctx.message.text}`);
+// встановлюємо вебхук
+bot.telegram.setWebhook("https://your-app.onrender.com/bot");
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Bot server running on port ${PORT}`);
 });
 
 bot.launch()

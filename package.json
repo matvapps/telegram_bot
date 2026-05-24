@@ -1,7 +1,7 @@
 {
   "name": "tg-bot",
   "version": "1.0.0",
-  "description": "",
+  "description": "��#\u0000 \u0000t\u0000e\u0000l\u0000e\u0000g\u0000r\u0000a\u0000m\u0000_\u0000b\u0000o\u0000t\u0000\r\u0000 \u0000",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -12,7 +12,15 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "express": "^5.2.1",
     "telegraf": "^4.16.3"
-  }
-  
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matvapps/telegram_bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/matvapps/telegram_bot/issues"
+  },
+  "homepage": "https://github.com/matvapps/telegram_bot#readme"
 }
