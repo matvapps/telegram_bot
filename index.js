@@ -39,12 +39,12 @@ app.listen(PORT, () => {
   console.log(`Bot server running on port ${PORT}`);
 });
 
-bot.launch()
-  .then(() => console.log("Bot started."))
-  .catch((err) => {
-    console.error("Bot launch error:", err);
-    process.exit(1);
-  });
+// bot.launch()
+//   .then(() => console.log("Bot started."))
+//   .catch((err) => {
+//     console.error("Bot launch error:", err);
+//     process.exit(1);
+//   });
 
 process.once("SIGINT", () => bot.stop("SIGINT"));
 process.once("SIGTERM", () => bot.stop("SIGTERM"));
